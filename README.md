@@ -1,8 +1,8 @@
-# academic-writing — a Claude skill for publication-grade academic work
+# academic-writing, a Claude skill for publication-grade academic work
 
 An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that turns Claude into an end-to-end academic writing assistant: argument setup and paper structure, a script-backed related-work engine (multi-source literature search, snowballing, citation verification), reviewer-style critique of drafts, rebuttal and response-letter writing, statistics reporting, and a prose-quality pass tuned for academic register.
 
-Built around one conviction: most weak papers fail at the **argument** and **literature** layers, not the prose. The skill works top-down — claim and gap first, positioning against verified prior work second, evidence reporting third, sentence polish last.
+Built around one conviction: most weak papers fail at the **argument** and **literature** layers, not the prose. The skill works top-down, claim and gap first, positioning against verified prior work second, evidence reporting third, sentence polish last.
 
 ## What's inside
 
@@ -22,7 +22,7 @@ skills/academic-writing/
     └── check_refs.py               # verify a reference list against Crossref + OpenAlex
 ```
 
-The scripts are stdlib-only Python 3 — no dependencies to install. They print stage counts at every step and keep an append-only sweep log, so a literature search becomes an auditable record ("saturation after 7 queries and two snowball rounds") rather than a vibe.
+The scripts are stdlib-only Python 3.  No dependencies to install. They print stage counts at every step and keep an append-only sweep log, so a literature search becomes an auditable record ("saturation after 7 queries and two snowball rounds") rather than a vibe.
 
 ## Modes
 
@@ -37,7 +37,8 @@ The scripts are stdlib-only Python 3 — no dependencies to install. They print 
 
 ## Non-negotiables
 
-The skill enforces a few hard rules regardless of what it's asked to do: no fabricated or unverified citations (everything is checked against Crossref/OpenAlex or explicitly marked `[VERIFY]`), no invented statistics, one term per defined concept, calibrated hedging, and no authorship laundering — the author owns the claims and is responsible for their venue's AI-assistance policies.
+The skill enforces a few hard rules regardless of what it's asked to do: no fabricated or unverified citations (everything is checked against Crossref/OpenAlex or explicitly marked `[VERIFY]`), no invented statistics, one term per defined concept, calibrated hedging, and no authorship laundering. 
+Don't do something silly with this. Use at your own descretion and responsibility.
 
 ## Installation
 
@@ -57,9 +58,6 @@ python skills/academic-writing/scripts/check_refs.py refs.bib --out refcheck.csv
 
 Passing `--mailto` puts you in OpenAlex/Crossref's polite pool (faster, more reliable); it is sent only to those APIs.
 
-## Scope and honesty
-
-This is a writing-quality tool, not a paper generator. It will refuse to invent citations or plausible-looking numbers, and its review mode is deliberately harsh — the point of an internal review is to find the rejection before a real reviewer does. Verify everything yourself before submission; you are the author.
 
 ## License
 
